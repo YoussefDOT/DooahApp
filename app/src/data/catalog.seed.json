@@ -1,0 +1,722 @@
+{
+ "version": 11,
+ "updatedAt": 1794378321599,
+ "sheikhs": [
+  {
+   "id": "mohamed-gamil",
+   "name": "محمد جميل",
+   "bio": "يشرح «الأصول الثلاثة» في الدورة الصيفية، و«الولاء والبراء» و«البحر الرائق» في مجالس جمعية الدعاة الخيرية.",
+   "photo": "/sheikhs/mohamed-gamil-256.jpg"
+  },
+  {
+   "id": "hassan",
+   "name": "حسن",
+   "bio": "يشرح كتاب «الفقه الميسر» في الدورة الصيفية لعام ١٤٤٨ بجمعية الدعاة الخيرية.",
+   "photo": "/art/avatar-1.svg"
+  },
+  {
+   "id": "eslam-mahmoud",
+   "name": "إسلام محمود",
+   "bio": "يشرح «الأربعين النووية» في الدورة الصيفية لعام ١٤٤٨ بجمعية الدعاة الخيرية.",
+   "photo": "/art/avatar-1.svg"
+  },
+  {
+   "id": "mohamed-tarek",
+   "name": "محمد طارق",
+   "bio": "يشرح «السيرة النبوية» في الدورة الصيفية لعام ١٤٤٨ بجمعية الدعاة الخيرية.",
+   "photo": "/art/avatar-1.svg"
+  },
+  {
+   "id": "elaraby-elsaadany",
+   "name": "العربي السعدني",
+   "bio": "من محاضري جمعية الدعاة الخيرية، يتناول أعمال القلوب والرقائق.",
+   "photo": "https://firebasestorage.googleapis.com/v0/b/dooahapp.firebasestorage.app/o/sheikhs%2Felaraby-elsaadany-1794343711400.jpg?alt=media&token=44988d82-ac3a-48cc-949e-fd837405fa1a"
+  }
+ ],
+ "topics": [
+  {
+   "id": "bahr-raiq",
+   "sheikhId": "mohamed-gamil",
+   "title": "البحر الرائق في الزهد والرقائق",
+   "kind": "book",
+   "description": "كتاب في الزهد والرقائق وتزكية النفس."
+  },
+  {
+   "id": "es-qulub",
+   "sheikhId": "elaraby-elsaadany",
+   "title": "أعمال القلوب",
+   "kind": "series",
+   "description": "مجالس في تزكية القلب ومراقبة الله."
+  },
+  {
+   "id": "usul-thalatha",
+   "sheikhId": "mohamed-gamil",
+   "title": "الأصول الثلاثة",
+   "kind": "book",
+   "description": "شرح رسالة «الأصول الثلاثة» للإمام محمد بن عبد الوهاب: معرفة العبد ربه ودينه ونبيه ﷺ.",
+   "subject": "العقيدة",
+   "course": "الدورة الصيفية ١٤٤٨",
+   "order": 1
+  },
+  {
+   "id": "fiqh-muyassar",
+   "sheikhId": "hassan",
+   "title": "الفقه الميسر",
+   "kind": "book",
+   "description": "شرح كتاب «الفقه الميسر» بابًا بابًا: الطهارة ثم الصلاة.",
+   "subject": "الفقه",
+   "course": "الدورة الصيفية ١٤٤٨",
+   "order": 2
+  },
+  {
+   "id": "arbaeen",
+   "sheikhId": "eslam-mahmoud",
+   "title": "الأربعون النووية",
+   "kind": "book",
+   "description": "شرح «الأربعين النووية» للإمام النووي، حديثًا حديثًا.",
+   "subject": "الحديث",
+   "course": "الدورة الصيفية ١٤٤٨",
+   "order": 3
+  },
+  {
+   "id": "seerah",
+   "sheikhId": "mohamed-tarek",
+   "title": "السيرة النبوية",
+   "kind": "series",
+   "description": "دروس في سيرة النبي ﷺ من أسباب دراستها إلى أحداثها.",
+   "subject": "السيرة",
+   "course": "الدورة الصيفية ١٤٤٨",
+   "order": 4
+  },
+  {
+   "id": "walaa-baraa",
+   "sheikhId": "mohamed-gamil",
+   "title": "الولاء والبراء",
+   "kind": "series",
+   "description": "دروس في عقيدة الولاء والبراء.",
+   "subject": "العقيدة",
+   "order": 5
+  }
+ ],
+ "lectures": [
+  {
+   "id": "bahr-raiq-01",
+   "sheikhId": "mohamed-gamil",
+   "topicId": "bahr-raiq",
+   "title": "البحر الرائق — المجلس الأول: الجنة ونعيمها",
+   "date": "2026-11-10",
+   "duration": 2708,
+   "status": "ready",
+   "order": 1,
+   "contentVersion": 2,
+   "audio": "https://firebasestorage.googleapis.com/v0/b/dooahapp.firebasestorage.app/o/audio%2Fbahr-raiq-01.m4a?alt=media&token=3203a4ce-2a6d-4cb6-8fad-a33cb0a383b1"
+  },
+  {
+   "id": "mwb47sylydg7",
+   "sheikhId": "elaraby-elsaadany",
+   "topicId": "es-qulub",
+   "title": "المراقبة وقسوة القلب",
+   "date": "2026-11-04",
+   "duration": 1832,
+   "status": "ready",
+   "order": 1,
+   "contentVersion": 2
+  },
+  {
+   "id": "usul-thalatha-01",
+   "sheikhId": "mohamed-gamil",
+   "topicId": "usul-thalatha",
+   "order": 1,
+   "title": "الدرس الأول: أهمية دراسة العقيدة",
+   "date": "2026-05-02",
+   "duration": 5190,
+   "status": "pending",
+   "addedAt": 1794377701996
+  },
+  {
+   "id": "usul-thalatha-02",
+   "sheikhId": "mohamed-gamil",
+   "topicId": "usul-thalatha",
+   "order": 2,
+   "title": "الدرس الثاني",
+   "date": "2026-05-09",
+   "duration": 4773,
+   "status": "pending",
+   "addedAt": 1794377701996
+  },
+  {
+   "id": "usul-thalatha-03",
+   "sheikhId": "mohamed-gamil",
+   "topicId": "usul-thalatha",
+   "order": 3,
+   "title": "الدرس الثالث",
+   "date": "2026-05-24",
+   "duration": 0,
+   "status": "pending",
+   "addedAt": 1794377701996
+  },
+  {
+   "id": "usul-thalatha-04",
+   "sheikhId": "mohamed-gamil",
+   "topicId": "usul-thalatha",
+   "order": 4,
+   "title": "الدرس الرابع",
+   "date": "2026-08-09",
+   "duration": 0,
+   "status": "pending",
+   "addedAt": 1794377701996
+  },
+  {
+   "id": "usul-thalatha-05",
+   "sheikhId": "mohamed-gamil",
+   "topicId": "usul-thalatha",
+   "order": 5,
+   "title": "الدرس الخامس",
+   "date": "2026-06-28",
+   "duration": 5729,
+   "status": "pending",
+   "addedAt": 1794377701996
+  },
+  {
+   "id": "usul-thalatha-06",
+   "sheikhId": "mohamed-gamil",
+   "topicId": "usul-thalatha",
+   "order": 6,
+   "title": "الدرس السادس",
+   "date": "2026-07-08",
+   "duration": 5729,
+   "status": "pending",
+   "addedAt": 1794377701996
+  },
+  {
+   "id": "usul-thalatha-07",
+   "sheikhId": "mohamed-gamil",
+   "topicId": "usul-thalatha",
+   "order": 7,
+   "title": "الدرس السابع",
+   "date": "2026-07-26",
+   "duration": 0,
+   "status": "pending",
+   "addedAt": 1794377701996
+  },
+  {
+   "id": "usul-thalatha-08",
+   "sheikhId": "mohamed-gamil",
+   "topicId": "usul-thalatha",
+   "order": 8,
+   "title": "الدرس الثامن",
+   "date": "2026-08-08",
+   "duration": 3988,
+   "status": "pending",
+   "addedAt": 1794377701996
+  },
+  {
+   "id": "usul-thalatha-09",
+   "sheikhId": "mohamed-gamil",
+   "topicId": "usul-thalatha",
+   "order": 9,
+   "title": "الدرس التاسع",
+   "date": "2026-08-30",
+   "duration": 3481,
+   "status": "pending",
+   "addedAt": 1794377701996
+  },
+  {
+   "id": "usul-thalatha-10",
+   "sheikhId": "mohamed-gamil",
+   "topicId": "usul-thalatha",
+   "order": 10,
+   "title": "الدرس العاشر",
+   "date": "2026-09-12",
+   "duration": 2763,
+   "status": "pending",
+   "addedAt": 1794377701996
+  },
+  {
+   "id": "usul-thalatha-11",
+   "sheikhId": "mohamed-gamil",
+   "topicId": "usul-thalatha",
+   "order": 11,
+   "title": "الدرس الحادي عشر",
+   "date": "2026-09-26",
+   "duration": 2597,
+   "status": "pending",
+   "addedAt": 1794377701996
+  },
+  {
+   "id": "usul-thalatha-12",
+   "sheikhId": "mohamed-gamil",
+   "topicId": "usul-thalatha",
+   "order": 12,
+   "title": "الدرس الثاني عشر",
+   "date": "2026-10-18",
+   "duration": 3839,
+   "status": "pending",
+   "addedAt": 1794377701996
+  },
+  {
+   "id": "usul-thalatha-13",
+   "sheikhId": "mohamed-gamil",
+   "topicId": "usul-thalatha",
+   "order": 13,
+   "title": "الدرس الثالث عشر",
+   "date": "2026-11-10",
+   "duration": 2727,
+   "status": "pending",
+   "addedAt": 1794377701996
+  },
+  {
+   "id": "fiqh-muyassar-01",
+   "sheikhId": "hassan",
+   "topicId": "fiqh-muyassar",
+   "order": 1,
+   "title": "الدرس الأول: مقدمة كتاب الفقه الميسر",
+   "date": "2026-05-02",
+   "duration": 1431,
+   "status": "pending",
+   "addedAt": 1794377701996,
+   "section": "المقدمة"
+  },
+  {
+   "id": "fiqh-muyassar-02",
+   "sheikhId": "hassan",
+   "topicId": "fiqh-muyassar",
+   "order": 2,
+   "title": "الدرس الثاني: باب الطهارة",
+   "date": "2026-05-02",
+   "duration": 1924,
+   "status": "pending",
+   "addedAt": 1794377701996,
+   "section": "كتاب الطهارة"
+  },
+  {
+   "id": "fiqh-muyassar-03",
+   "sheikhId": "hassan",
+   "topicId": "fiqh-muyassar",
+   "order": 3,
+   "title": "الدرس الثالث: مراجعة باب الطهارة",
+   "date": "2026-05-02",
+   "duration": 338,
+   "status": "pending",
+   "addedAt": 1794377701996,
+   "section": "كتاب الطهارة"
+  },
+  {
+   "id": "fiqh-muyassar-04",
+   "sheikhId": "hassan",
+   "topicId": "fiqh-muyassar",
+   "order": 4,
+   "title": "الدرس الرابع: باب الآنية",
+   "date": "2026-05-02",
+   "duration": 4053,
+   "status": "pending",
+   "addedAt": 1794377701996,
+   "section": "كتاب الطهارة"
+  },
+  {
+   "id": "fiqh-muyassar-05",
+   "sheikhId": "hassan",
+   "topicId": "fiqh-muyassar",
+   "order": 5,
+   "title": "الدرس الخامس: السواك وسنن الفطرة والوضوء",
+   "date": "2026-05-17",
+   "duration": 0,
+   "status": "pending",
+   "addedAt": 1794377701997,
+   "section": "كتاب الطهارة"
+  },
+  {
+   "id": "fiqh-muyassar-06",
+   "sheikhId": "hassan",
+   "topicId": "fiqh-muyassar",
+   "order": 6,
+   "title": "الدرس السادس: المسح على الخفين والعمامة",
+   "date": "2026-06-06",
+   "duration": 5067,
+   "status": "pending",
+   "addedAt": 1794377701997,
+   "section": "كتاب الطهارة"
+  },
+  {
+   "id": "fiqh-muyassar-07",
+   "sheikhId": "hassan",
+   "topicId": "fiqh-muyassar",
+   "order": 7,
+   "title": "الدرس السابع: ختام كتاب الطهارة",
+   "date": "2026-06-21",
+   "duration": 0,
+   "status": "pending",
+   "addedAt": 1794377701997,
+   "section": "كتاب الطهارة"
+  },
+  {
+   "id": "fiqh-muyassar-08",
+   "sheikhId": "hassan",
+   "topicId": "fiqh-muyassar",
+   "order": 8,
+   "title": "الدرس الثامن: كتاب الصلاة (١)",
+   "date": "2026-08-08",
+   "duration": 4708,
+   "status": "pending",
+   "addedAt": 1794377701997,
+   "section": "كتاب الصلاة"
+  },
+  {
+   "id": "fiqh-muyassar-09",
+   "sheikhId": "hassan",
+   "topicId": "fiqh-muyassar",
+   "order": 9,
+   "title": "الدرس التاسع: كتاب الصلاة (٢)",
+   "date": "2026-08-08",
+   "duration": 4842,
+   "status": "pending",
+   "addedAt": 1794377701997,
+   "section": "كتاب الصلاة"
+  },
+  {
+   "id": "fiqh-muyassar-10",
+   "sheikhId": "hassan",
+   "topicId": "fiqh-muyassar",
+   "order": 10,
+   "title": "الدرس العاشر: كتاب الصلاة (٣)",
+   "date": "2026-08-16",
+   "duration": 3153,
+   "status": "pending",
+   "addedAt": 1794377701997,
+   "section": "كتاب الصلاة"
+  },
+  {
+   "id": "fiqh-muyassar-11",
+   "sheikhId": "hassan",
+   "topicId": "fiqh-muyassar",
+   "order": 11,
+   "title": "الدرس الحادي عشر: كتاب الصلاة (٤)",
+   "date": "2026-09-13",
+   "duration": 5920,
+   "status": "pending",
+   "addedAt": 1794377701997,
+   "section": "كتاب الصلاة"
+  },
+  {
+   "id": "fiqh-muyassar-12",
+   "sheikhId": "hassan",
+   "topicId": "fiqh-muyassar",
+   "order": 12,
+   "title": "الدرس الثاني عشر: كتاب الصلاة (٥)",
+   "date": "2026-10-06",
+   "duration": 1203,
+   "status": "pending",
+   "addedAt": 1794377701997,
+   "section": "كتاب الصلاة"
+  },
+  {
+   "id": "fiqh-muyassar-13",
+   "sheikhId": "hassan",
+   "topicId": "fiqh-muyassar",
+   "order": 13,
+   "title": "الدرس الثالث عشر: كتاب الصلاة (٦)",
+   "date": "2026-11-04",
+   "duration": 2953,
+   "status": "pending",
+   "addedAt": 1794377701997,
+   "section": "كتاب الصلاة"
+  },
+  {
+   "id": "arbaeen-01",
+   "sheikhId": "eslam-mahmoud",
+   "topicId": "arbaeen",
+   "order": 1,
+   "title": "الدرس الأول",
+   "date": "2026-05-02",
+   "duration": 4059,
+   "status": "pending",
+   "addedAt": 1794377701997
+  },
+  {
+   "id": "arbaeen-02",
+   "sheikhId": "eslam-mahmoud",
+   "topicId": "arbaeen",
+   "order": 2,
+   "title": "الدرس الثاني",
+   "date": "2026-05-09",
+   "duration": 3933,
+   "status": "pending",
+   "addedAt": 1794377701997
+  },
+  {
+   "id": "arbaeen-03",
+   "sheikhId": "eslam-mahmoud",
+   "topicId": "arbaeen",
+   "order": 3,
+   "title": "الدرس الثالث",
+   "date": "2026-05-24",
+   "duration": 0,
+   "status": "pending",
+   "addedAt": 1794377701997
+  },
+  {
+   "id": "arbaeen-04",
+   "sheikhId": "eslam-mahmoud",
+   "topicId": "arbaeen",
+   "order": 4,
+   "title": "الدرس الرابع",
+   "date": "2026-06-19",
+   "duration": 3584,
+   "status": "pending",
+   "addedAt": 1794377701997
+  },
+  {
+   "id": "arbaeen-05",
+   "sheikhId": "eslam-mahmoud",
+   "topicId": "arbaeen",
+   "order": 5,
+   "title": "الدرس الخامس",
+   "date": "2026-06-28",
+   "duration": 3472,
+   "status": "pending",
+   "addedAt": 1794377701997
+  },
+  {
+   "id": "arbaeen-06",
+   "sheikhId": "eslam-mahmoud",
+   "topicId": "arbaeen",
+   "order": 6,
+   "title": "الدرس السادس",
+   "date": "2026-07-08",
+   "duration": 3472,
+   "status": "pending",
+   "addedAt": 1794377701997
+  },
+  {
+   "id": "arbaeen-07",
+   "sheikhId": "eslam-mahmoud",
+   "topicId": "arbaeen",
+   "order": 7,
+   "title": "الدرس السابع",
+   "date": "2026-07-26",
+   "duration": 0,
+   "status": "pending",
+   "addedAt": 1794377701997
+  },
+  {
+   "id": "arbaeen-08",
+   "sheikhId": "eslam-mahmoud",
+   "topicId": "arbaeen",
+   "order": 8,
+   "title": "الدرس الثامن",
+   "date": "2026-08-08",
+   "duration": 2519,
+   "status": "pending",
+   "addedAt": 1794377701997
+  },
+  {
+   "id": "arbaeen-09",
+   "sheikhId": "eslam-mahmoud",
+   "topicId": "arbaeen",
+   "order": 9,
+   "title": "الدرس التاسع",
+   "date": "2026-09-05",
+   "duration": 0,
+   "status": "pending",
+   "addedAt": 1794377701997
+  },
+  {
+   "id": "arbaeen-10",
+   "sheikhId": "eslam-mahmoud",
+   "topicId": "arbaeen",
+   "order": 10,
+   "title": "الدرس العاشر",
+   "date": "2026-09-30",
+   "duration": 3376,
+   "status": "pending",
+   "addedAt": 1794377701997
+  },
+  {
+   "id": "arbaeen-11",
+   "sheikhId": "eslam-mahmoud",
+   "topicId": "arbaeen",
+   "order": 11,
+   "title": "الدرس الحادي عشر",
+   "date": "2026-10-01",
+   "duration": 3153,
+   "status": "pending",
+   "addedAt": 1794377701997
+  },
+  {
+   "id": "arbaeen-12",
+   "sheikhId": "eslam-mahmoud",
+   "topicId": "arbaeen",
+   "order": 12,
+   "title": "الدرس الثاني عشر",
+   "date": "2026-11-08",
+   "duration": 3730,
+   "status": "pending",
+   "addedAt": 1794377701997
+  },
+  {
+   "id": "arbaeen-13",
+   "sheikhId": "eslam-mahmoud",
+   "topicId": "arbaeen",
+   "order": 13,
+   "title": "الدرس الثالث عشر",
+   "date": "2026-11-09",
+   "duration": 3551,
+   "status": "pending",
+   "addedAt": 1794377701997
+  },
+  {
+   "id": "seerah-01",
+   "sheikhId": "mohamed-tarek",
+   "topicId": "seerah",
+   "order": 1,
+   "title": "الدرس الأول: أسباب دراسة السيرة النبوية",
+   "date": "2026-05-02",
+   "duration": 2787,
+   "status": "pending",
+   "addedAt": 1794377701997
+  },
+  {
+   "id": "seerah-02",
+   "sheikhId": "mohamed-tarek",
+   "topicId": "seerah",
+   "order": 2,
+   "title": "الدرس الثاني",
+   "date": "2026-05-02",
+   "duration": 4138,
+   "status": "pending",
+   "addedAt": 1794377701997
+  },
+  {
+   "id": "seerah-03",
+   "sheikhId": "mohamed-tarek",
+   "topicId": "seerah",
+   "order": 3,
+   "title": "الدرس الثالث",
+   "date": "2026-05-16",
+   "duration": 4195,
+   "status": "pending",
+   "addedAt": 1794377701997
+  },
+  {
+   "id": "seerah-04",
+   "sheikhId": "mohamed-tarek",
+   "topicId": "seerah",
+   "order": 4,
+   "title": "الدرس الرابع",
+   "date": "2026-06-07",
+   "duration": 0,
+   "status": "pending",
+   "addedAt": 1794377701997
+  },
+  {
+   "id": "seerah-05",
+   "sheikhId": "mohamed-tarek",
+   "topicId": "seerah",
+   "order": 5,
+   "title": "الدرس الخامس",
+   "date": "2026-06-21",
+   "duration": 0,
+   "status": "pending",
+   "addedAt": 1794377701997
+  },
+  {
+   "id": "seerah-06",
+   "sheikhId": "mohamed-tarek",
+   "topicId": "seerah",
+   "order": 6,
+   "title": "الدرس السادس",
+   "date": "2026-08-08",
+   "duration": 0,
+   "status": "pending",
+   "addedAt": 1794377701997
+  },
+  {
+   "id": "seerah-07",
+   "sheikhId": "mohamed-tarek",
+   "topicId": "seerah",
+   "order": 7,
+   "title": "الدرس السابع",
+   "date": "2026-08-10",
+   "duration": 4580,
+   "status": "pending",
+   "addedAt": 1794377701998
+  },
+  {
+   "id": "seerah-08",
+   "sheikhId": "mohamed-tarek",
+   "topicId": "seerah",
+   "order": 8,
+   "title": "الدرس الثامن",
+   "date": "2026-08-16",
+   "duration": 0,
+   "status": "pending",
+   "addedAt": 1794377701998
+  },
+  {
+   "id": "seerah-09",
+   "sheikhId": "mohamed-tarek",
+   "topicId": "seerah",
+   "order": 9,
+   "title": "الدرس التاسع",
+   "date": "2026-09-12",
+   "duration": 0,
+   "status": "pending",
+   "addedAt": 1794377701998
+  },
+  {
+   "id": "seerah-10",
+   "sheikhId": "mohamed-tarek",
+   "topicId": "seerah",
+   "order": 10,
+   "title": "الدرس العاشر",
+   "date": "2026-09-30",
+   "duration": 2884,
+   "status": "pending",
+   "addedAt": 1794377701998
+  },
+  {
+   "id": "seerah-11",
+   "sheikhId": "mohamed-tarek",
+   "topicId": "seerah",
+   "order": 11,
+   "title": "الدرس الحادي عشر",
+   "date": "2026-10-06",
+   "duration": 3329,
+   "status": "pending",
+   "addedAt": 1794377701998
+  },
+  {
+   "id": "seerah-12",
+   "sheikhId": "mohamed-tarek",
+   "topicId": "seerah",
+   "order": 12,
+   "title": "الدرس الثاني عشر",
+   "date": "2026-11-04",
+   "duration": 4200,
+   "status": "pending",
+   "addedAt": 1794377701998
+  },
+  {
+   "id": "walaa-baraa-01",
+   "sheikhId": "mohamed-gamil",
+   "topicId": "walaa-baraa",
+   "order": 1,
+   "title": "الدرس الأول",
+   "date": "2026-10-11",
+   "duration": 3993,
+   "status": "pending",
+   "addedAt": 1794377701998
+  },
+  {
+   "id": "walaa-baraa-02",
+   "sheikhId": "mohamed-gamil",
+   "topicId": "walaa-baraa",
+   "order": 2,
+   "title": "الدرس الثاني",
+   "date": "2026-10-11",
+   "duration": 4603,
+   "status": "pending",
+   "addedAt": 1794377701998
+  }
+ ]
+}

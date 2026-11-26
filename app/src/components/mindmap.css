@@ -1,0 +1,112 @@
+.mm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mm-tools {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.mm-tools .icon-btn {
+  width: 38px;
+  height: 38px;
+}
+.mm-view {
+  overflow: auto;
+  border-radius: var(--r-lg);
+  background: radial-gradient(circle at 1px 1px, var(--line-2) 1px, transparent 0) 0 0 / 18px 18px, var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  min-height: 320px;
+  max-height: 70vh;
+  direction: rtl;
+  touch-action: pan-x pan-y;
+}
+.mm-canvas {
+  position: relative;
+}
+.mm-scale {
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform-origin: top right;
+}
+.mm-links {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.mm-link {
+  fill: none;
+  stroke-width: 2;
+  stroke: var(--blue);
+  opacity: 0.45;
+}
+.mm-link.d2 {
+  stroke: var(--gold);
+}
+.mm-link.d3 {
+  stroke: var(--ink-3);
+}
+.mm-node {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-1), inset 0 0 0 1px var(--line-2);
+  transform-origin: right center;
+}
+.mm-node.d0 {
+  background: linear-gradient(135deg, #2e55e6, var(--navy));
+  color: #fff;
+  box-shadow: var(--shadow-blue);
+}
+.mm-node.d1 {
+  background: var(--blue-50);
+  box-shadow: inset 0 0 0 1px rgba(31, 63, 244, 0.25);
+}
+.mm-node.d2 {
+  background: var(--gold-50);
+  box-shadow: inset 0 0 0 1px rgba(212, 180, 60, 0.4);
+}
+.mm-label {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 14px;
+  text-align: start;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.mm-node.d0 .mm-label {
+  font-size: 15px;
+}
+.mm-label span {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.mm-time,
+.mm-toggle {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-inline-end: 6px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  color: var(--blue);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.mm-node.d0 .mm-toggle {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+.mm-hint {
+  margin: 0;
+}

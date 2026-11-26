@@ -1,0 +1,12 @@
+import puppeteer from 'puppeteer-core';
+import fs from 'node:fs';
+import path from 'node:path';
+const [dir, prefix, out, cols = '6', w = '200'] = process.argv.slice(2);
+const files = fs.readdirSync(dir).filter((f) => f.startsWith(prefix)).sort();
+const html = `<body style="margin:0;background:#888;display:grid;grid-template-columns:repeat(${cols},${w}px);gap:4px;padding:4px;font:10px monospace;color:#fff">${files.map((f) => `<div><img style="width:${w}px;display:block" src="data:image/jpeg;base64,${fs.readFileSync(path.join(dir, f)).toString('base64')}"><div>${f.replace(/\.jpg$/, '')}</div></div>`).join('')}</body>`;
+const b = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new' });
+const p = await b.newPage();
+await p.setViewport({ width: (Number(w) + 4) * Number(cols) + 4, height: 600 });
+await p.setContent(html);
+await p.screenshot({ path: out, fullPage: true, type: 'jpeg', quality: 70 });
+await b.close();

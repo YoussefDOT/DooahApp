@@ -1,0 +1,15 @@
+{
+  "name": "aldoat-lecture-workflow",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "transcribe": "node transcribe.mjs",
+    "pull": "node pull-pending.mjs",
+    "publish": "node publish.mjs"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "firebase-admin": "^14.5.0",
+    "wavefile": "^11.0.0"
+  }
+}

@@ -1,0 +1,39 @@
+rules_version = '2';
+
+// Files are fetched through tokenised download URLs (stored in the catalog),
+// so reads below only matter for SDK access. Writes are admin-only, typed and size-capped.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isSuper() {
+      return request.auth != null
+        && request.auth.token.email == 'yosefbore3y@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+    function isAdmin() {
+      return isSuper()
+        || (request.auth != null
+            && firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role == 'admin');
+    }
+
+    match /audio/{file} {
+      allow read: if request.auth != null;
+      allow create, update: if isAdmin()
+        && request.resource.size < 200 * 1024 * 1024
+        && request.resource.contentType.matches('audio/.*|video/mp4');
+      allow delete: if isAdmin();
+    }
+
+    match /sheikhs/{file} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && request.resource.size < 2 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+      allow delete: if isAdmin();
+    }
+
+    match /{path=**} {
+      allow read, write: if false;
+    }
+  }
+}

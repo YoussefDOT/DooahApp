@@ -1,0 +1,27 @@
+# secrets — never commit
+workflow/service-account.json
+workflow/telegram/
+*.session
+
+# dependencies / builds / local tools
+node_modules/
+app/dist/
+app/.firebase/
+*.tsbuildinfo
+tools/
+workflow/.venv-*/
+
+# lecture working files (audio, transcripts in progress)
+workflow/out/
+workflow/work/
+workflow/tmp/
+workflow/claims/
+
+# media & third-party art kept out of the public repo
+/*.mp4
+/Pattern.png
+app/public/media/
+
+# macOS
+.DS_Store
+._*

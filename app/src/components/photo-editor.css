@@ -1,0 +1,231 @@
+/* PhotoEditor: always dark (like a camera/photos editor), whatever the app theme */
+.pe {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  background: #050a1c;
+  color: #fff;
+  animation: pe-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  user-select: none;
+  -webkit-user-select: none;
+}
+@keyframes pe-in {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+.pe-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: calc(var(--safe-t) + 10px) 12px 10px;
+  font-size: 16px;
+}
+.pe-btn {
+  min-width: 64px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-weight: 650;
+  font-size: 15.5px;
+  color: rgba(255, 255, 255, 0.86);
+  display: inline-grid;
+  place-items: center;
+}
+.pe-btn:active {
+  background: rgba(255, 255, 255, 0.1);
+}
+.pe-done {
+  background: var(--gold-2);
+  color: #1d1704;
+  font-weight: 800;
+}
+.pe-done:active {
+  background: var(--gold);
+}
+.pe-btn:disabled {
+  opacity: 0.45;
+}
+.pe-done .ob-spin {
+  border-color: rgba(0, 0, 0, 0.15);
+  border-top-color: #1d1704;
+}
+
+.pe-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+  display: grid;
+  place-items: center;
+}
+.pe-stage.is-active {
+  cursor: grabbing;
+}
+.pe-img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  max-width: none;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  will-change: transform;
+  transition: opacity 0.25s;
+}
+.pe-img.is-ready {
+  opacity: 1;
+}
+/* the circle: everything outside it is dimmed by one big static shadow */
+.pe-crop {
+  position: relative;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 0 0 100vmax rgba(5, 10, 28, 0.68), inset 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+}
+.pe-grid {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.2s;
+  background:
+    linear-gradient(90deg, transparent calc(33.33% - 0.5px), rgba(255, 255, 255, 0.45) calc(33.33% - 0.5px), rgba(255, 255, 255, 0.45) calc(33.33% + 0.5px), transparent calc(33.33% + 0.5px), transparent calc(66.66% - 0.5px), rgba(255, 255, 255, 0.45) calc(66.66% - 0.5px), rgba(255, 255, 255, 0.45) calc(66.66% + 0.5px), transparent calc(66.66% + 0.5px)),
+    linear-gradient(180deg, transparent calc(33.33% - 0.5px), rgba(255, 255, 255, 0.45) calc(33.33% - 0.5px), rgba(255, 255, 255, 0.45) calc(33.33% + 0.5px), transparent calc(33.33% + 0.5px), transparent calc(66.66% - 0.5px), rgba(255, 255, 255, 0.45) calc(66.66% - 0.5px), rgba(255, 255, 255, 0.45) calc(66.66% + 0.5px), transparent calc(66.66% + 0.5px));
+}
+.pe-stage.is-active .pe-grid {
+  opacity: 1;
+}
+.pe-err {
+  position: absolute;
+  inset: auto 24px 24px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(214, 58, 74, 0.2);
+  color: #ffb3bb;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pe-tools {
+  padding: 8px 20px calc(var(--safe-b) + 16px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+.pe-angle {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.pe-deg {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold-2);
+  min-height: 18px;
+}
+.pe-deg[data-zero] {
+  color: rgba(255, 255, 255, 0.55);
+}
+/* the dial: a ruler of ticks (1° each, tall every 5° / 15°) that slides under a fixed needle */
+.pe-dial {
+  position: relative;
+  width: 100%;
+  height: 34px;
+  overflow: hidden;
+  touch-action: none;
+  cursor: ew-resize;
+  direction: ltr;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+  outline: none;
+}
+.pe-dial:focus-visible {
+  outline: 2px solid var(--gold-2);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.pe-ticks {
+  --u: 7px; /* = PX_PER_DEG */
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: calc(50% - 45 * var(--u) - 0.75px);
+  width: calc(90 * var(--u) + 1.5px);
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.9) 0 1.5px, transparent 1.5px calc(15 * var(--u))),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.45) 0 1.5px, transparent 1.5px calc(5 * var(--u))) 0 25% / 100% 50% no-repeat,
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.22) 0 1px, transparent 1px var(--u)) 0 35% / 100% 30% no-repeat;
+  will-change: transform;
+}
+.pe-needle {
+  position: absolute;
+  left: calc(50% - 1px);
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--gold-2);
+}
+.pe-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.pe-ic {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  transition: opacity 0.2s;
+}
+.pe-ic:active {
+  background: rgba(255, 255, 255, 0.2);
+}
+.pe-ic:disabled {
+  opacity: 0.35;
+}
+.pe-zoom {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.6);
+  direction: ltr;
+}
+.pe-zoom input {
+  flex: 1;
+  accent-color: var(--gold-2);
+  height: 28px;
+}
+.pe-hint {
+  margin: 0;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.5);
+  text-align: center;
+}
+@media (min-width: 1024px) {
+  .pe-stage {
+    max-height: 560px;
+  }
+}

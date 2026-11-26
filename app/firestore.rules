@@ -1,0 +1,77 @@
+rules_version = '2';
+
+// Default: everything denied. Only the paths below are reachable from the web app.
+// The transcription workflow writes `content/*` with the Admin SDK (bypasses rules).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    // Admin of admins — verified Google email.
+    function isSuper() {
+      return signedIn()
+        && request.auth.token.email == 'yosefbore3y@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+    function isAdmin() {
+      return isSuper()
+        || (signedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin');
+    }
+    function str(v, max) {
+      return v is string && v.size() <= max;
+    }
+    // own-profile fields a user may set
+    function validProfile(d) {
+      return d.keys().hasOnly(['uid', 'name', 'email', 'photo', 'role', 'createdAt', 'lastSeen'])
+        && d.uid == request.auth.uid
+        && str(d.name, 60) && d.name.size() > 0
+        && d.email == request.auth.token.email
+        && str(d.photo, 100000)         // small data-URL avatar (~30KB) or Google photo URL
+        && d.createdAt is int
+        && (!('lastSeen' in d) || d.lastSeen is int);
+    }
+
+    match /users/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow list: if isSuper();
+
+      // new account: always role "user"
+      allow create: if signedIn() && request.auth.uid == uid
+        && validProfile(request.resource.data)
+        && request.resource.data.role == 'user';
+
+      // self-edit (never the role) …
+      allow update: if signedIn() && request.auth.uid == uid
+        && validProfile(request.resource.data)
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.createdAt == resource.data.createdAt
+      // … or super admin changes ONLY the role
+        || isSuper()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['role'])
+        && request.resource.data.role in ['user', 'admin'];
+
+      allow delete: if isSuper();
+    }
+
+    // Whole catalog in ONE doc → one read per app refresh.
+    match /catalog/{docId} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow write: if isAdmin()
+        && docId == 'main'
+        && request.resource.data.keys().hasOnly(['version', 'updatedAt', 'sheikhs', 'topics', 'lectures'])
+        && request.resource.data.version is int
+        && (resource == null || request.resource.data.version == resource.data.version + 1)
+        && request.resource.data.sheikhs is list && request.resource.data.sheikhs.size() <= 300
+        && request.resource.data.topics is list && request.resource.data.topics.size() <= 2000
+        && request.resource.data.lectures is list && request.resource.data.lectures.size() <= 5000;
+    }
+
+    // Transcript / chapters / mind map per lecture: read-only for the app.
+    match /content/{lectureId} {
+      allow get: if signedIn();
+      allow list, write: if false;
+    }
+  }
+}

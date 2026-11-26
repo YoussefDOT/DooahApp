@@ -1,0 +1,105 @@
+<!doctype html>
+<!-- Link-preview cover (1200×630). Rendered to public/og.jpg by scripts/og/og.mjs — edit here, then re-run it. -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: V; src: url('../../node_modules/@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2') format('woff2-variations'); font-weight: 100 900; }
+  @font-face { font-family: V; src: url('../../node_modules/@fontsource-variable/vazirmatn/files/vazirmatn-latin-wght-normal.woff2') format('woff2-variations'); font-weight: 100 900; unicode-range: U+0000-00FF; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; background: #070d24; }
+  body { font-family: V, sans-serif; color: #fff; position: relative; overflow: hidden; }
+
+  /* backdrop: navy, a blue glow behind the cards, a warm gold breath top-right, faint calligraphy */
+  .bg { position: absolute; inset: 0;
+    background:
+      radial-gradient(520px 420px at 300px 330px, rgba(46, 85, 246, 0.55), transparent 70%),
+      radial-gradient(420px 300px at 1120px -40px, rgba(212, 180, 60, 0.18), transparent 70%),
+      radial-gradient(900px 500px at 700px 700px, rgba(23, 51, 210, 0.25), transparent 70%),
+      #070d24; }
+  .calli { position: absolute; inset: -60px -40px -60px 380px; background: #fff; opacity: 0.045;
+    -webkit-mask: url('../../public/art/motif.webp') right center / auto 130% no-repeat; }
+  .grain { position: absolute; inset: 0; opacity: 0.5;
+    background: repeating-linear-gradient(115deg, rgba(255,255,255,0.012) 0 2px, transparent 2px 6px); }
+  .frame { position: absolute; inset: 22px; border-radius: 30px; box-shadow: inset 0 0 0 1px rgba(241, 215, 122, 0.16); }
+
+  /* text column (right, RTL start) */
+  .txt { position: absolute; right: 84px; top: 0; bottom: 0; width: 620px; display: flex; flex-direction: column; justify-content: center; }
+  .brand { display: flex; align-items: center; gap: 18px; }
+  .brand img { width: 84px; height: 84px; filter: drop-shadow(0 12px 24px rgba(31, 63, 244, 0.45)); }
+  .kicker { font-size: 25px; font-weight: 700; color: #f1d77a; letter-spacing: 0; }
+  .kicker small { display: block; font-size: 17px; font-weight: 500; color: rgba(255,255,255,0.55); margin-top: 2px; }
+  h1 { font-size: 128px; font-weight: 900; line-height: 1.05; margin: 26px 0 6px; letter-spacing: -1px;
+    background: linear-gradient(180deg, #ffffff 30%, #c9d4ff); -webkit-background-clip: text; color: transparent; }
+  .sub { font-size: 33px; font-weight: 600; line-height: 1.5; color: rgba(255, 255, 255, 0.86); }
+  .sub b { color: #f1d77a; font-weight: 700; }
+  .rule { width: 72px; height: 4px; border-radius: 4px; margin: 26px 0 22px; background: linear-gradient(90deg, transparent, #d4b43c); }
+  .chips { display: flex; flex-wrap: nowrap; gap: 10px; }
+  .chip { display: inline-flex; align-items: center; gap: 9px; padding: 9px 17px 9px 15px; border-radius: 999px; font-size: 19.5px; white-space: nowrap; font-weight: 600;
+    color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12); }
+  .chip i { width: 8px; height: 8px; border-radius: 50%; background: #d4b43c; box-shadow: 0 0 10px rgba(241,215,122,0.7); }
+
+  /* visual column (left): the lecture card + a transcript sheet behind it */
+  .vis { position: absolute; left: 70px; top: 50%; width: 420px; height: 470px; transform: translateY(-50%); }
+  .sheet { position: absolute; left: 0; top: 18px; width: 300px; height: 380px; border-radius: 28px; transform: rotate(-7deg);
+    background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.04)); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12), 0 30px 60px rgba(0,0,0,0.35);
+    padding: 34px 28px; display: flex; flex-direction: column; gap: 15px; }
+  .sheet span { display: block; height: 11px; border-radius: 6px; background: rgba(255,255,255,0.16); margin-inline-start: auto; }
+  .sheet span.on { background: linear-gradient(90deg, #6f87ff, #f1d77a); height: 13px; box-shadow: 0 0 18px rgba(241,215,122,0.35); }
+  .card { position: absolute; right: 0; top: 40px; width: 320px; height: 320px; border-radius: 34px; overflow: hidden; transform: rotate(4deg);
+    background: linear-gradient(160deg, #3a5cff, #1733d2 55%, #0b1e5c); box-shadow: 0 40px 80px rgba(3, 9, 40, 0.7), inset 0 0 0 1px rgba(255,255,255,0.14); }
+  .card .m { position: absolute; inset: 0; background: #fff; opacity: 0.17; -webkit-mask: url('../../public/art/motif.webp') left top / auto 115% no-repeat; }
+  .card .t { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 0 20px 40px; }
+  .card .t b { font-size: 33px; font-weight: 800; text-shadow: 0 2px 20px rgba(0,0,0,0.25); }
+  .card .t em { font-style: normal; padding: 4px 16px; border-radius: 999px; font-size: 17px; font-weight: 700; color: #f1d77a;
+    background: rgba(241,215,122,0.18); box-shadow: inset 0 0 0 1px rgba(241,215,122,0.45); }
+  .player { position: absolute; left: 22px; right: 22px; bottom: 22px; display: flex; align-items: center; gap: 14px; padding: 12px 14px 12px 18px;
+    border-radius: 22px; background: rgba(7, 13, 36, 0.45); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12); }
+  .play { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(180deg, #f1d77a, #d4b43c); box-shadow: 0 6px 16px rgba(212,180,60,0.45); }
+  .bar { flex: 1; height: 6px; border-radius: 6px; background: rgba(255,255,255,0.2); position: relative; }
+  .bar::before { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 58%; border-radius: 6px; background: #fff; }
+  .bar::after { content: ''; position: absolute; right: 58%; top: 50%; width: 14px; height: 14px; margin: -7px -7px 0 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #4d6bff; }
+
+  .url { position: absolute; left: 84px; bottom: 50px; font-size: 19px; font-weight: 600; color: rgba(255,255,255,0.5); direction: ltr; letter-spacing: 0.3px; }
+</style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="calli"></div>
+  <div class="grain"></div>
+  <div class="frame"></div>
+
+  <div class="txt">
+    <div class="brand">
+      <img src="../../public/icons/logo.svg" alt="" />
+      <div class="kicker">جمعية الدعاة الخيرية<small>منصة المحاضرات والدروس</small></div>
+    </div>
+    <h1>الدعاة</h1>
+    <p class="sub">دروس المشايخ <b>تسمعها، وتقرؤها، وتراجعها</b><br />في مكانٍ واحد</p>
+    <div class="rule"></div>
+    <div class="chips">
+      <span class="chip"><i></i>تفريغ يتابع الصوت</span>
+      <span class="chip"><i></i>خرائط ذهنية واختبارات</span>
+      <span class="chip"><i></i>استماع دون إنترنت</span>
+    </div>
+  </div>
+
+  <div class="vis">
+    <div class="sheet">
+      <span style="width: 92%"></span><span style="width: 78%"></span><span style="width: 86%"></span>
+      <span class="on" style="width: 94%"></span><span class="on" style="width: 60%"></span>
+      <span style="width: 88%"></span><span style="width: 70%"></span><span style="width: 82%"></span><span style="width: 50%"></span>
+    </div>
+    <div class="card">
+      <div class="m"></div>
+      <div class="t"><b>الأصول الثلاثة</b><em>المجلس ١٣</em></div>
+      <div class="player">
+        <div class="play"><svg width="18" height="20" viewBox="0 0 18 20"><path d="M2 1.5v17L17 10z" fill="#0b1e5c" stroke="#0b1e5c" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <div class="bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="url">dooahapp.web.app</div>
+</body>
+</html>

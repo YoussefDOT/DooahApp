@@ -1,0 +1,417 @@
+.ob {
+  position: fixed;
+  inset: 0;
+  overflow: hidden auto;
+  background: var(--bg);
+  color: var(--blue);
+}
+.ob-sky {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 70% at 50% -10%, rgba(31, 63, 244, 0.16), transparent 60%), radial-gradient(80% 50% at 100% 100%, rgba(212, 180, 60, 0.14), transparent 60%);
+}
+.ob-inner {
+  position: relative;
+  min-height: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: calc(var(--safe-t) + 48px) 24px calc(var(--safe-b) + 28px);
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+}
+.ob-hero {
+  display: flex;
+  justify-content: center;
+  margin: max(12px, 8vh) 0 28px;
+}
+.ob-title {
+  text-align: center;
+  margin: 0 0 12px;
+}
+.ob-gold {
+  background: linear-gradient(90deg, #b8941c, var(--gold), #b8941c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ob-sub {
+  text-align: center;
+  margin: 0 auto 24px;
+  max-width: 340px;
+}
+.ob-kicker {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-ink);
+  font-weight: 700;
+  margin: 8px 0 6px;
+}
+.ob-perks {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.ob-perk {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--ink-2);
+}
+.ob-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ob-cta {
+  width: 100%;
+  height: 58px;
+  font-size: 17px;
+}
+.ob-cta:disabled {
+  opacity: 0.6;
+}
+.ob-google {
+  height: 60px;
+}
+.ob-skip {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.ob-steps {
+  padding: 8px;
+  position: relative;
+}
+.ob-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  font-size: 15px;
+}
+.ob-step + .ob-step {
+  border-top: 1px solid var(--line);
+}
+.ob-step-n {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--blue-50);
+  color: var(--blue);
+  font-weight: 800;
+  font-size: 14px;
+  flex: none;
+}
+.ob-step-t {
+  flex: 1;
+}
+.ob-step-i {
+  color: var(--blue);
+  display: grid;
+}
+.ob-arrow {
+  position: absolute;
+  bottom: -34px;
+  left: 50%;
+  margin-left: -10px;
+  color: var(--blue);
+  font-size: 22px;
+  font-weight: 800;
+}
+/* .ob-seg* (segmented control) and .ob-error live in styles/global.css — the main app uses them too */
+
+.ob-legal {
+  text-align: center;
+  margin: 4px 12px 0;
+  line-height: 1.5;
+}
+.ob-spin {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2.5px solid var(--line-2);
+  border-top-color: var(--blue);
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ob-profile {
+  position: relative;
+  overflow: hidden;
+  padding: 0 20px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0 28px;
+  box-shadow: var(--shadow-3), inset 0 0 0 1px var(--line);
+  transform-style: preserve-3d;
+  perspective: 800px;
+}
+.ob-profile-band {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 96px;
+  background: linear-gradient(135deg, #2e55e6, var(--navy));
+  color: #fff;
+  overflow: hidden;
+}
+.ob-avatar {
+  position: relative;
+  margin-top: 40px;
+  border-radius: 50%;
+  transition: transform 0.15s;
+}
+.ob-avatar:active {
+  transform: scale(0.96);
+}
+.ob-avatar-cam {
+  position: absolute;
+  bottom: 2px;
+  left: 2px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: 0 0 0 3px var(--surface);
+}
+.ob-field {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ob-field .input {
+  text-align: center;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.ob-welcome {
+  display: grid;
+  place-items: center;
+  z-index: 50;
+}
+.ob-w-center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--ink);
+}
+.ob-w-stage {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  display: grid;
+  place-items: center;
+}
+.ob-w-ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+}
+.ob-w-dot {
+  position: absolute;
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  margin: -4px;
+}
+.ob-w-check {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #2ec08b, var(--ok));
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 4px var(--bg), 0 8px 20px rgba(18, 154, 106, 0.4);
+}
+
+/* «يتم التحميل» overlay */
+.ins {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(243, 246, 253, 0.6);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+}
+.ins-card {
+  width: 100%;
+  max-width: 360px;
+  padding: 32px 24px 24px;
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-3), inset 0 0 0 1px var(--line);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.ins-stage {
+  position: relative;
+  width: 152px;
+  height: 152px;
+  display: grid;
+  place-items: center;
+}
+.ins-ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg);
+  transition: transform 0.5s;
+}
+/* spin the whole svg (an HTML-box transform, origin = its centre) — never a Motion rotate on the SVG child */
+.ins-ring.is-spin {
+  animation: ins-spin 1.1s linear infinite;
+}
+@keyframes ins-spin {
+  from {
+    transform: rotate(-90deg);
+  }
+  to {
+    transform: rotate(270deg);
+  }
+}
+.ins-check {
+  bottom: 14px;
+  left: 14px;
+}
+.ins-text {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ins-text h2 {
+  margin: 20px 0 4px;
+}
+.ins-text p {
+  margin: 0 0 20px;
+}
+.ins-dots i {
+  font-style: normal;
+  animation: insdot 1.2s infinite;
+  opacity: 0.2;
+}
+.ins-dots i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.ins-dots i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes insdot {
+  30% {
+    opacity: 1;
+  }
+}
+.ins-bar {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  border-radius: 6px;
+  background: var(--bg-2);
+  overflow: hidden;
+}
+.ins-bar span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--gold), var(--blue));
+  animation: insbar 1.3s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes insbar {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(260%);
+  }
+}
+
+/* ——— sign-in: the hadith in the middle (no card, just the words) ——— */
+.ob-hero-sm {
+  margin: max(8px, 4vh) 0 22px;
+}
+.ob-hadith {
+  margin: auto 0;
+  padding: 28px 4px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+.ob-h-kicker {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold-ink);
+  letter-spacing: 0.01em;
+}
+.ob-h-text {
+  margin: 0;
+  max-width: 340px;
+  font-size: clamp(21px, 6.2vw, 25px);
+  font-weight: 700;
+  line-height: 2;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.ob-h-w {
+  display: inline-block;
+  white-space: pre;
+}
+.ob-h-q {
+  color: var(--gold);
+  font-weight: 800;
+  padding: 0 2px;
+}
+.ob-h-src {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.ob-h-line {
+  width: 28px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.ob-h-line:last-child {
+  background: linear-gradient(90deg, var(--gold), transparent);
+}

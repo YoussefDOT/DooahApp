@@ -1,0 +1,473 @@
+:root {
+  --bg: #f3f6fd;
+  --bg-2: #e9eefb;
+  --surface: #ffffff;
+  --surface-2: #f6f8fe;
+  --glass: rgba(255, 255, 255, 0.72);
+  --ink: #0c1838;
+  --ink-2: #44507a;
+  --ink-3: #8790ad;
+  --line: rgba(20, 40, 110, 0.08);
+  --line-2: rgba(20, 40, 110, 0.14);
+  --blue: #1f3ff4; /* logo blue */
+  --blue-600: #1733d2;
+  --blue-50: #e8edff;
+  --navy: #14307e;
+  --deep: #0b1e5c;
+  --gold: #d4b43c; /* logo gold */
+  --gold-2: #f1d77a;
+  --gold-ink: #8a6d0e;
+  --gold-50: #fbf4dc;
+  --ok: #129a6a;
+  --danger: #d63a4a;
+  --r-xl: 28px;
+  --r-lg: 22px;
+  --r-md: 16px;
+  --r-sm: 12px;
+  --shadow-1: 0 1px 2px rgba(16, 32, 90, 0.06), 0 2px 8px rgba(16, 32, 90, 0.04);
+  --shadow-2: 0 2px 6px rgba(16, 32, 90, 0.06), 0 12px 32px rgba(16, 32, 90, 0.08);
+  --shadow-3: 0 10px 30px rgba(16, 32, 120, 0.12), 0 30px 80px rgba(16, 32, 120, 0.14);
+  --shadow-blue: 0 10px 28px rgba(31, 63, 244, 0.28);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --tabbar-h: 64px;
+  --mini-h: 64px;
+  --font: 'Vazirmatn Variable', 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --quran: 'Amiri Quran', 'Amiri', serif;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #070d24;
+    --bg-2: #0c1533;
+    --surface: #0f1a3d;
+    --surface-2: #13204a;
+    --glass: rgba(15, 26, 61, 0.72);
+    --ink: #eef2ff;
+    --ink-2: #b4bedc;
+    --ink-3: #7480a6;
+    --line: rgba(180, 200, 255, 0.09);
+    --line-2: rgba(180, 200, 255, 0.16);
+    --blue: #4d6bff;
+    --blue-600: #3d5af5;
+    --blue-50: rgba(77, 107, 255, 0.14);
+    --gold-ink: #e8cb68;
+    --gold-50: rgba(212, 180, 60, 0.13);
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-2: 0 8px 30px rgba(0, 0, 0, 0.35);
+    --shadow-3: 0 20px 60px rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  font-feature-settings: 'ss01';
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+  padding: 0;
+  touch-action: manipulation;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+::selection {
+  background: rgba(212, 180, 60, 0.35);
+}
+:focus-visible {
+  outline: 2.5px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ——— type scale (negative tracking on large, Apple-style) ——— */
+.t-display {
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.t-title {
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+.t-head {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.t-body {
+  font-size: 15.5px;
+  color: var(--ink-2);
+}
+.t-small {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+.t-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ——— calligraphy backdrop ——— */
+.calli {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: currentColor;
+  -webkit-mask: var(--calli-src) center / cover no-repeat;
+  mask: var(--calli-src) center / cover no-repeat;
+}
+/* <Calligraphy>: soft fade + settle on mount (was a Motion animation; same curve, now on the compositor) */
+.calli-in {
+  animation: calli-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+@keyframes calli-in {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+/* endless marquee: tile is --tile-w wide (motif ratio 1080:1032) and slides exactly one tile per cycle → no jump.
+ * Each tile is faded at its sides (the motif is hard-cropped on one edge), and a second layer offset by half a tile
+ * fills the faded gaps, so strokes cross-fade instead of being visibly cut. */
+.calli-loop-wrap {
+  --tile-w: 300px;
+  animation: k-fade 1.2s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+/* perf: the layer is one tile wider (off the left edge) and slides via `translate`, which runs on the compositor;
+ * the mask is rasterised once instead of repainting the whole banner every frame (pattern repeats every tile → same pixels) */
+.calli-loop {
+  position: absolute;
+  inset: 0 0 0 calc(-1 * var(--tile-w));
+  background-color: currentColor;
+  --fade: linear-gradient(90deg, transparent 0%, #000 30%, #000 70%, transparent 100%);
+  -webkit-mask-image: var(--calli-src), var(--fade);
+  mask-image: var(--calli-src), var(--fade);
+  -webkit-mask-size: var(--tile-w) calc(var(--tile-w) * 1032 / 1080), var(--tile-w) 100%;
+  mask-size: var(--tile-w) calc(var(--tile-w) * 1032 / 1080), var(--tile-w) 100%;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-position: 0 50%, 0 0;
+  mask-position: 0 50%, 0 0;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  animation: calli-loop var(--loop-dur, 26s) linear infinite;
+}
+.calli-loop-b {
+  transform: scaleY(-1);
+  animation-delay: calc(var(--loop-dur, 26s) / -2);
+}
+@keyframes calli-loop {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: var(--tile-w) 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .calli-loop {
+    animation: none;
+  }
+}
+
+/* perf: pages fully covered by the one on top, and kept-alive tabs in the background, stop ticking their decorative
+ * loops. Listed one by one (not `*`) so flipping the attribute restyles only these few elements, not the whole page —
+ * add any new `infinite` animation here. */
+.stack-scr:is([data-covered], [data-off]) :is(.calli-loop, .spin, .pc-spin, .lc-eq i, .hd-shine, .lc-hg, .up-arrow),
+.stack-scr:is([data-covered], [data-off]) .new-badge::before,
+.stack-scr:is([data-covered], [data-off]) .new-badge::after,
+.stack-scr:is([data-covered], [data-off]) .hl-ring::before,
+.stack-scr:is([data-covered], [data-off]) .skeleton::after {
+  animation-play-state: paused !important;
+}
+
+/* perf: nothing fades on a page nobody can see (e.g. the "now playing" outline of a row in the list under a lecture) —
+ * colour/shadow transitions repaint on every frame */
+.stack-scr[data-covered] .lr {
+  transition: none;
+}
+
+/* ——— buttons ——— */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 54px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 16px;
+  transition: transform 0.12s ease-out, box-shadow 0.2s, background 0.2s;
+  user-select: none;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-primary {
+  background: linear-gradient(180deg, #3253ff, var(--blue-600));
+  color: #fff;
+  box-shadow: var(--shadow-blue), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.btn-ghost {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-1), inset 0 0 0 1px var(--line);
+}
+.btn-gold {
+  background: linear-gradient(180deg, var(--gold-2), var(--gold));
+  color: #3b2d00;
+  box-shadow: 0 10px 24px rgba(212, 180, 60, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.btn-text {
+  height: 44px;
+  padding: 0 14px;
+  color: var(--ink-2);
+  font-weight: 600;
+  font-size: 15px;
+}
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: transform 0.12s ease-out;
+}
+.icon-btn:active {
+  transform: scale(0.92);
+}
+
+.card {
+  background: var(--surface);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1), inset 0 0 0 1px var(--line);
+}
+
+.chip {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-weight: 650;
+  font-size: 14px;
+  background: var(--surface);
+  color: var(--ink-2);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.12s;
+}
+.chip:active {
+  transform: scale(0.95);
+}
+.chip[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: none;
+}
+
+.input {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border-radius: var(--r-md);
+  border: 0;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  font-size: 16px;
+  outline: none;
+  transition: box-shadow 0.2s;
+}
+.input:focus {
+  box-shadow: inset 0 0 0 2px var(--blue);
+}
+textarea.input {
+  height: auto;
+  min-height: 96px;
+  padding: 14px 16px;
+  resize: vertical;
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-2);
+  border-radius: 10px;
+}
+/* perf: the gradient tile (2× the box) slides one period per cycle with transform → compositor-only */
+.skeleton::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -200%;
+  width: 400%;
+  background: linear-gradient(90deg, var(--bg-2) 0%, var(--surface-2) 50%, var(--bg-2) 100%) 0 0 / 50% 100% repeat-x;
+  animation: shimmer 1.4s linear infinite;
+}
+@keyframes shimmer {
+  to {
+    transform: translateX(50%);
+  }
+}
+
+/* ——— segmented control + inline error (shared: onboarding, library, account, admin) ——— */
+.ob-seg {
+  position: relative;
+  display: flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--bg-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  margin: 0 auto 28px;
+  width: 100%;
+  max-width: 300px;
+}
+.ob-seg-b {
+  position: relative;
+  flex: 1;
+  height: 40px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--ink-3);
+  transition: color 0.2s;
+}
+.ob-seg-b[aria-selected='true'] {
+  color: var(--ink);
+}
+.ob-seg-b > span:last-child {
+  position: relative;
+}
+.ob-seg-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+.ob-error {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: rgba(214, 58, 74, 0.08);
+  color: var(--danger);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  overflow: hidden;
+}
+
+.section-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 20px;
+  margin: 28px 0 12px;
+}
+.section-title h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.12s !important;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .icon-btn {
+    background: var(--surface);
+    backdrop-filter: none;
+  }
+}
+
+/* ——— edge fades on horizontal pill scrollers (mobile only; only on the side that still hides content) ——— */
+@property --fade-s {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-e {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@media (max-width: 1023px) {
+  .edge-fade {
+    --fade-s: 0px;
+    --fade-e: 0px;
+    -webkit-mask-image: linear-gradient(to left, transparent, #000 var(--fade-s), #000 calc(100% - var(--fade-e)), transparent);
+    mask-image: linear-gradient(to left, transparent, #000 var(--fade-s), #000 calc(100% - var(--fade-e)), transparent);
+  }
+  .edge-fade[data-live] {
+    transition: --fade-s 0.25s ease, --fade-e 0.25s ease;
+  }
+  .edge-fade[data-fade-s] {
+    --fade-s: 40px;
+  }
+  .edge-fade[data-fade-e] {
+    --fade-e: 40px;
+  }
+}

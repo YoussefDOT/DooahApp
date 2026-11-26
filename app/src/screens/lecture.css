@@ -1,0 +1,905 @@
+.lc-hero {
+  padding: calc(var(--safe-t) + 64px) 20px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.lc-art {
+  position: relative;
+  width: min(100%, 360px);
+  aspect-ratio: 1;
+  border-radius: 28px;
+  overflow: hidden;
+  color: #fff;
+  box-shadow: var(--shadow-3);
+  isolation: isolate;
+}
+.lc-art-bg {
+  position: absolute;
+  inset: -10%;
+  width: 120%;
+  max-width: none; /* the global `img { max-width: 100% }` clamped it → an uncovered strip on the left edge (RTL) */
+  height: 120%;
+  object-fit: cover;
+  transform: scale(1.1);
+}
+/* pre-blurred image that arrived after the page was drawn: fade in */
+.lc-art-bg.is-late {
+  animation: k-fade 0.3s ease-out backwards;
+}
+/* fallback: photo that can't be pre-blurred (lib/blur.ts → 'live') */
+.lc-art-bg.is-live {
+  filter: blur(18px) saturate(140%);
+}
+.lc-art-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(31, 63, 244, 0.78), rgba(11, 30, 92, 0.92));
+}
+.lc-art-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  text-align: center;
+  gap: 10px;
+}
+.lc-art-topic {
+  font-size: clamp(22px, 6vw, 30px);
+  font-weight: 800;
+  line-height: 1.35;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.25);
+}
+.lc-art-n {
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: rgba(241, 215, 122, 0.2);
+  color: var(--gold-2);
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: inset 0 0 0 1px rgba(241, 215, 122, 0.4);
+}
+.lc-title {
+  margin: 22px 0 4px;
+  text-align: center;
+}
+.lc-sheikh {
+  font-size: 14.5px;
+  font-weight: 650;
+  color: var(--blue);
+}
+.lc-sheikh span {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+.lc-ctl {
+  width: 100%;
+  max-width: 440px;
+  margin-top: 18px;
+}
+.lc-ctl-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+.lc-play {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(180deg, #3253ff, var(--blue-600));
+  box-shadow: var(--shadow-blue), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.lc-skip {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  border-radius: 50%;
+  transition: transform 0.12s, background 0.15s;
+}
+.lc-skip:active {
+  transform: scale(0.88);
+  background: var(--bg-2);
+}
+.lc-skip span {
+  position: absolute;
+  font-size: 10px;
+  font-weight: 800;
+  padding-top: 2px;
+}
+.lc-small {
+  min-width: 52px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 750;
+  color: var(--ink-2);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.lc-now {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--ink-2);
+  text-align: center;
+}
+.lc-now-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px var(--gold-50);
+  flex: none;
+}
+.lc-err {
+  text-align: center;
+  color: var(--danger);
+  font-size: 13.5px;
+  margin: 8px 0 0;
+}
+.lc-soon,
+.lc-proc {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  margin-top: 18px;
+  width: 100%;
+  max-width: 440px;
+  color: var(--ink-2);
+}
+
+/* scrubber */
+.scrub {
+  width: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.scrub-hit {
+  position: relative;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  /* vertical swipes over the bar scroll the page; seeking needs the dot or a long-press (Scrubber.tsx) */
+  touch-action: pan-y;
+}
+.scrub-track {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  border-radius: 6px;
+  background: var(--bg-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  overflow: hidden;
+  transition: height 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.scrub.is-drag .scrub-track {
+  height: 10px;
+}
+.scrub-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: right;
+  background: linear-gradient(270deg, var(--blue), #5a74ff);
+  border-radius: 6px;
+}
+.scrub-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-right: -1px;
+  background: var(--surface);
+  opacity: 0.9;
+}
+.scrub-knob {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px -8px 0 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25), 0 0 0 3px var(--blue);
+  transition: transform 0.2s;
+  touch-action: none;
+}
+/* a finger-sized grab area around the small dot */
+.scrub-knob::before {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+}
+.scrub.is-drag .scrub-knob {
+  transform: scale(1.35);
+}
+.scrub.is-idle .scrub-knob {
+  opacity: 0;
+}
+.scrub-times {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--ink-3);
+  direction: rtl;
+}
+
+/* tabs + panels */
+.lc-body {
+  padding: 18px 0 40px;
+}
+.lc-tabs {
+  position: sticky;
+  top: calc(var(--safe-t) + 58px);
+  z-index: 5;
+  padding: 6px;
+  margin: 0 16px 14px;
+  border-radius: 999px;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: var(--shadow-1), inset 0 0 0 1px var(--line);
+}
+.lc-tabs-in {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  border-radius: 999px;
+}
+.lc-tab {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-3);
+  transition: color 0.2s;
+}
+.lc-tab > :not(.lc-tab-bg) {
+  position: relative;
+}
+.lc-tab[aria-selected='true'] {
+  color: #fff;
+}
+.lc-tab-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--blue);
+  box-shadow: 0 4px 14px rgba(31, 63, 244, 0.35);
+}
+.lc-panel {
+  padding: 0 16px;
+}
+.lc-loading {
+  padding: 20px;
+}
+.lc-kicker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--gold-ink);
+}
+.lc-sum {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lc-sum-card {
+  padding: 18px;
+}
+/* perf: cards/sections below the fold aren't laid out or painted until they come near the viewport
+ * (same pixels when visible; `auto` remembers each one's real size once rendered) */
+.lc-sum-card + .lc-sum-card,
+.lc-ref,
+.lc-tr-sec + .lc-tr-sec {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 280px;
+}
+.lc-sum-text {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.95;
+}
+.lc-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.lc-points li {
+  display: flex;
+  gap: 12px;
+  line-height: 1.8;
+}
+.lc-pt-n {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-top: 3px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--blue-50);
+  color: var(--blue);
+  font-weight: 800;
+  font-size: 13px;
+}
+.lc-gloss {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.lc-gloss div {
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+.lc-gloss dt {
+  font-weight: 800;
+  color: var(--blue);
+}
+.lc-gloss dd {
+  margin: 2px 0 0;
+  color: var(--ink-2);
+  font-size: 14.5px;
+}
+.lc-jump {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.lc-quiz {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.lc-q-t {
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+.lc-q-opts {
+  display: grid;
+  gap: 8px;
+}
+.lc-q-o {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: start;
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  font-size: 15px;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.lc-q-o.ok {
+  background: rgba(18, 154, 106, 0.1);
+  box-shadow: inset 0 0 0 1.5px var(--ok);
+  color: var(--ok);
+  font-weight: 700;
+}
+.lc-q-o.bad {
+  background: rgba(214, 58, 74, 0.08);
+  box-shadow: inset 0 0 0 1.5px var(--danger);
+  color: var(--danger);
+}
+.lc-q-x {
+  margin: 8px 0 0;
+  overflow: hidden;
+}
+
+.lc-chap {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lc-chap-b {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-1), inset 0 0 0 1px var(--line);
+  text-align: start;
+  transition: transform 0.12s, box-shadow 0.2s;
+}
+.lc-chap-b:active {
+  transform: scale(0.985);
+}
+.lc-chap-b.is-on {
+  box-shadow: var(--shadow-2), inset 0 0 0 1.5px var(--blue);
+}
+.lc-chap-t {
+  flex: none;
+  min-width: 52px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: var(--blue-50);
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  direction: ltr;
+}
+.lc-chap-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.lc-chap-title {
+  font-weight: 750;
+}
+.lc-chap-sum {
+  color: var(--ink-2);
+  line-height: 1.7;
+}
+.lc-eq {
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+  height: 16px;
+  margin-top: 4px;
+}
+.lc-eq i {
+  width: 3px;
+  height: 16px;
+  background: var(--blue);
+  clip-path: inset(12px 0 0 0 round 2px);
+  animation: eq 0.9s ease-in-out infinite;
+}
+.lc-eq i:nth-child(2) {
+  animation-delay: -0.3s;
+}
+.lc-eq i:nth-child(3) {
+  animation-delay: -0.6s;
+}
+/* perf: clip the bar instead of resizing it → no layout per frame */
+@keyframes eq {
+  0%,
+  100% {
+    clip-path: inset(12px 0 0 0 round 2px);
+  }
+  50% {
+    clip-path: inset(0 0 0 0 round 2px);
+  }
+}
+
+.lc-tr {
+  position: relative;
+}
+.lc-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  color: var(--ink-3);
+  margin-bottom: 14px;
+}
+.lc-search input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-size: 15px;
+  color: var(--ink);
+}
+.lc-tr-body {
+  max-width: 68ch;
+  margin: 0 auto;
+}
+.lc-tr-h {
+  margin: 22px 0 8px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--gold-ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lc-tr-h::before {
+  content: '';
+  width: 18px;
+  height: 2px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+.lc-tr-p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 2.15;
+  color: var(--ink-2);
+}
+.seg {
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 2px 1px;
+  transition: background 0.25s, color 0.25s;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.seg:hover {
+  background: var(--bg-2);
+}
+.seg.is-on {
+  color: var(--ink);
+  background: linear-gradient(transparent 55%, rgba(212, 180, 60, 0.32) 55%);
+}
+.seg-q-text {
+  font-family: var(--quran);
+  font-size: 1.18em;
+  color: var(--navy);
+  line-height: 2.3;
+}
+:root[data-theme='dark'] .seg-q-text,
+.seg-q-text {
+  color: var(--blue);
+}
+.seg-h {
+  color: var(--ink);
+  font-weight: 600;
+}
+.seg-ref {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gold-ink);
+  margin-inline-start: 4px;
+  font-family: var(--font);
+}
+mark {
+  background: rgba(31, 63, 244, 0.18);
+  color: inherit;
+  border-radius: 4px;
+}
+.lc-follow {
+  position: sticky;
+  bottom: calc(var(--tabbar-h) + var(--mini-h) + var(--safe-b) + 16px);
+  display: flex;
+  margin: 16px auto 0;
+  height: 44px;
+  font-size: 14px;
+}
+.lc-tr-note {
+  text-align: center;
+  margin: 26px 0 0;
+}
+
+.lc-refs,
+.lc-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lc-ref {
+  padding: 16px;
+}
+.lc-ref-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.lc-ref-t {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--blue-50);
+  color: var(--blue);
+  font-size: 12.5px;
+  font-weight: 800;
+  direction: ltr;
+}
+.lc-ref-q {
+  margin: 12px 0 0;
+  font-family: var(--quran);
+  font-size: 22px;
+  line-height: 2.1;
+  color: var(--blue);
+  text-align: center;
+}
+.lc-ref-text {
+  margin: 10px 0 0;
+  line-height: 1.9;
+  font-weight: 550;
+}
+.lc-ref-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue);
+}
+.lc-note-new {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.lc-note-new .btn {
+  height: 46px;
+}
+.lc-note-new .btn:disabled {
+  opacity: 0.45;
+}
+.lc-note {
+  position: relative;
+  padding: 14px 14px 14px 48px;
+}
+.lc-note .lc-ref-t {
+  margin: 0;
+}
+.lc-note p {
+  margin: 8px 0 0;
+  line-height: 1.8;
+}
+.lc-note-del {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--ink-3);
+}
+
+/* desktop split */
+.lc-desk {
+  display: grid;
+  grid-template-columns: minmax(340px, 420px) 1fr;
+  gap: 32px;
+  padding: 0 32px 40px;
+  align-items: start;
+}
+.lc-side {
+  position: sticky;
+  top: 0;
+}
+.lc-side .lc-hero {
+  padding-top: 76px;
+}
+.lc-main {
+  padding-top: 84px;
+  min-width: 0;
+}
+.lc-main .lc-tabs {
+  top: 72px;
+  margin: 0 0 18px;
+  width: fit-content;
+}
+.lc-main .lc-panel {
+  padding: 0;
+}
+
+/* scrubbing bubble: chapter under the finger + target time */
+.scrub-bubble {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  z-index: 3;
+  width: max-content;
+  max-width: 180px;
+  margin-right: -90px;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  text-align: center;
+  pointer-events: none;
+  color: var(--ink);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: var(--shadow-3), inset 0 0 0 1px var(--line);
+  transform-origin: 50% 100%;
+  animation: scrub-bubble-in var(--sp-s30-b25) backwards;
+}
+.scrub-bubble.is-leaving {
+  animation: scrub-bubble-out 0.12s ease-in-out forwards;
+}
+@keyframes scrub-bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.9);
+  }
+}
+@keyframes scrub-bubble-out {
+  to {
+    opacity: 0;
+    transform: translateY(6px) scale(0.94);
+  }
+}
+.scrub-bubble-ch {
+  animation: k-fade 0.14s ease-in-out backwards, k-y6 0.14s ease-in-out backwards;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.scrub-bubble-t {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--blue);
+}
+.scrub-tick.is-on {
+  background: var(--gold);
+  opacity: 1;
+  width: 3px;
+}
+.pbar .scrub-bubble {
+  bottom: calc(100% + 14px);
+}
+
+/* ——— motion (all CSS, compositor) ——— */
+.lc-play {
+  position: relative;
+  --tap: 0.9;
+  --tap-sp: var(--sp-scale);
+}
+/* play ⇄ pause icon swap (lib/anim <Pop>) */
+.lc-ic {
+  display: grid;
+}
+.lc-ic.is-entering {
+  animation: lc-ic-in var(--sp-s30-b30) backwards;
+}
+.lc-ic.is-leaving {
+  position: absolute;
+  opacity: 0;
+  animation: lc-ic-out var(--sp-s30-b30);
+}
+@keyframes lc-ic-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+@keyframes lc-ic-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+/* current chapter line under the controls (lib/anim <Swap>) */
+.swap-now {
+  animation: k-fade 0.3s cubic-bezier(0.25, 0.1, 0.35, 1) backwards, k-y6 var(--sp-move) backwards;
+}
+.swap-now.is-leaving {
+  animation: k-leave-up 0.22s ease-in-out forwards;
+}
+.lc-hg {
+  display: grid;
+  color: var(--gold-ink);
+  animation: lc-hg 2.4s ease-in-out infinite;
+}
+@keyframes lc-hg {
+  33%,
+  66% {
+    transform: rotate(180deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.lc-q-o.bad {
+  animation: lc-shake 0.8s ease-in-out;
+}
+@keyframes lc-shake {
+  25% {
+    transform: translateX(-6px);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+  75% {
+    transform: translateX(-4px);
+  }
+}
+/* quiz explanation opens with the grid-rows trick (no JS height measuring) */
+.lc-q-x {
+  display: grid;
+  grid-template-rows: 1fr;
+  animation: lc-open 0.3s ease backwards;
+}
+.lc-q-x > span {
+  min-height: 0;
+  overflow: hidden;
+}
+@keyframes lc-open {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+.lc-follow {
+  animation: lc-follow-in var(--sp-move) backwards;
+}
+.lc-follow.is-leaving {
+  animation: lc-follow-out 0.2s ease-in forwards;
+}
+@keyframes lc-follow-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+@keyframes lc-follow-out {
+  to {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+.lc-notes {
+  position: relative;
+}
+.lc-note.is-ghost {
+  animation: lc-note-out 0.3s ease-in forwards;
+}
+@keyframes lc-note-out {
+  to {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
