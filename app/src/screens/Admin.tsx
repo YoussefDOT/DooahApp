@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react';
-import { AudioLines, BookOpen, Camera, Check, Crown, Database, Loader2, Pencil, Plus, Search, Shield, Star, Trash2, Upload, UserPlus, Users } from 'lucide-react';
+import { AudioLines, BookOpen, Camera, Check, Crown, Database, Loader2, Pencil, Pin, Plus, Search, Shield, Sparkles, Star, Trash2, Upload, UserPlus, Users } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Avatar, FadeScroll, Pill } from '../components/ui';
@@ -136,6 +136,8 @@ function LectureEditor({ l, onClose }: { l: Lecture; onClose: () => void }) {
   const [order, setOrder] = useState(String(l.order ?? ''));
   const [status, setStatus] = useState<LectureStatus>(l.status);
   const [isFeatured, setFeatured] = useState(!!l.featured);
+  const [isSpecial, setSpecial] = useState(!!l.special || !!l.pinned);
+  const [isPinned, setPinned] = useState(!!l.pinned);
   const [busy, setBusy] = useState(false);
   const topics = c.topics.filter((t) => t.sheikhId === sheikhId);
   useEffect(() => {
@@ -163,6 +165,12 @@ function LectureEditor({ l, onClose }: { l: Lecture; onClose: () => void }) {
       if (isFeatured && !x.featured) x.featuredAt = Date.now();
       x.featured = isFeatured;
       if (!isFeatured) delete x.featuredAt;
+      if (isSpecial) x.special = true;
+      else delete x.special;
+      if (isSpecial && isPinned) {
+        for (const y of cat.lectures) if (y.id !== x.id) delete y.pinned; // only one pinned lecture
+        x.pinned = true;
+      } else delete x.pinned;
     });
     setBusy(false);
     haptic(15);
@@ -225,6 +233,16 @@ function LectureEditor({ l, onClose }: { l: Lecture; onClose: () => void }) {
           <Star size={18} fill={isFeatured ? 'currentColor' : 'none'} />
           <span><b>{isFeatured ? 'ضمن المختارات' : 'إضافة إلى المختارات'}</b><span className="row-sub">تظهر في دائرة «مختارات» أعلى الصفحة الرئيسية</span></span>
         </button>
+        <button className={`adm-feature ${isSpecial ? 'on' : ''}`} onClick={() => { haptic(); setSpecial((v) => { if (v) setPinned(false); return !v; }); }} aria-pressed={isSpecial}>
+          <Sparkles size={18} />
+          <span><b>{isSpecial ? 'ضمن المحاضرات المميزة' : 'إضافة إلى المحاضرات المميزة'}</b><span className="row-sub">صف «محاضرات مميزة» تحت الدورة في الصفحة الرئيسية</span></span>
+        </button>
+        {isSpecial && (
+          <button className={`adm-feature ${isPinned ? 'on' : ''}`} onClick={() => { haptic(); setPinned((v) => !v); }} aria-pressed={isPinned}>
+            <Pin size={18} />
+            <span><b>{isPinned ? 'محاضرة مثبتة' : 'تثبيت المحاضرة'}</b><span className="row-sub">تظهر أولًا بشارة «محاضرة مثبتة» (محاضرة واحدة فقط)</span></span>
+          </button>
+        )}
         <button className="btn btn-primary adm-submit" disabled={busy || !title.trim()} onClick={save}>{busy ? <Loader2 size={18} className="spin" /> : <><Check size={18} /> حفظ التعديلات</>}</button>
         <button className="btn btn-text" style={{ color: 'var(--danger)' }} onClick={remove}><Trash2 size={16} /> حذف المحاضرة</button>
       </motion.div>

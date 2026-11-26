@@ -1,10 +1,10 @@
 import { BookOpenCheck, ChevronLeft, Clock3, Headphones, Library, Pause, Play, Users } from 'lucide-react';
 import { memo, useMemo, type CSSProperties } from 'react';
-import { CourseCard, Highlights, LectureRow, SheikhRow } from '../components/Lists';
+import { CourseCard, Highlights, LectureRow, SheikhRow, SpecialCard } from '../components/Lists';
 import { PrayerCard } from '../components/PrayerCard';
 import { Avatar, Calligraphy, Logo, Ring } from '../components/ui';
 import { useAuth } from '../lib/auth';
-import { byDateDesc, courses, featured, lectureOf, playable, sheikhOf, useCatalog } from '../lib/data';
+import { byDateDesc, courses, featured, lectureOf, playable, sheikhOf, specials, useCatalog } from '../lib/data';
 import { haptic, num, useDesktop } from '../lib/hooks';
 import { fmt, load, progressStore, toggle, usePlayer } from '../lib/player';
 import type { Lecture } from '../types';
@@ -42,6 +42,7 @@ const DeskHome = memo(function DeskHome() {
   const user = useAuth((s) => s.user);
   const picks = useMemo(() => featured(c), [c]);
   const plans = useMemo(() => courses(c), [c]);
+  const special = useMemo(() => specials(c), [c]);
   const latest = useMemo(() => [...c.lectures].sort((a, b) => Number(playable(b)) - Number(playable(a)) || byDateDesc(a, b)).slice(0, 8), [c]);
   const cont = useContinue();
   const fresh = latest.find(playable);
@@ -70,6 +71,20 @@ const DeskHome = memo(function DeskHome() {
             </div>
           </section>
         ))}
+
+        {special.length > 0 && (
+          <section className="hd-sec" aria-label="محاضرات مميزة">
+            <div className="hd-title">
+              <h2>محاضرات مميزة</h2>
+              <span>{ar(special.length)} محاضرة</span>
+            </div>
+            <div className="hd-courses spc-grid" role="list">
+              {special.map((l, i) => (
+                <SpecialCard key={l.id} l={l} i={i} desk />
+              ))}
+            </div>
+          </section>
+        )}
 
         <div className="hd-duo">
           <section className="hd-panel" aria-label="المحاضرون">
@@ -260,6 +275,7 @@ function MobileHome() {
   const desktop = useDesktop();
   const picks = useMemo(() => featured(c), [c]);
   const plans = useMemo(() => courses(c), [c]);
+  const special = useMemo(() => specials(c), [c]);
   const latest = useMemo(() => [...c.lectures].sort((a, b) => Number(playable(b)) - Number(playable(a)) || byDateDesc(a, b)).slice(0, 8), [c]);
   const cont = useContinue();
 
@@ -295,6 +311,20 @@ function MobileHome() {
           </div>
         </section>
       ))}
+
+      {special.length > 0 && (
+        <section aria-label="محاضرات مميزة">
+          <div className="section-title">
+            <h2>محاضرات مميزة</h2>
+            <span className="t-small">{num(special.length)} محاضرة</span>
+          </div>
+          <div className="cc-row spc-row no-scrollbar" role="list">
+            {special.map((l, i) => (
+              <SpecialCard key={l.id} l={l} i={i} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {picks.length > 0 && (
         <>

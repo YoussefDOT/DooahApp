@@ -1,4 +1,4 @@
-import { BookOpen, Play, RotateCcw } from 'lucide-react';
+import { BookOpen, ListOrdered, Mic, Play, RotateCcw } from 'lucide-react';
 import { Fragment, useMemo, useState, type CSSProperties } from 'react';
 import { LectureRow } from '../components/Lists';
 import { TopBar } from '../components/TopBar';
@@ -41,7 +41,7 @@ export function TopicScreen({ id }: { id: string }) {
         </div>
         <div className="tp-cover a-cover">
           <Calligraphy variant="corner" color="#fff" opacity={0.18} size="160%" />
-          <BookOpen size={26} />
+          {t.kind === 'single' ? <Mic size={26} /> : t.kind === 'series' ? <ListOrdered size={26} /> : <BookOpen size={26} />}
         </div>
         <div className="sh-info a-info" style={{ ['--delay' as string]: '120ms' } as CSSProperties}>
           {t.subject && <span className="tp-subject">{t.subject}{t.course ? ` · ${t.course}` : ''}</span>}

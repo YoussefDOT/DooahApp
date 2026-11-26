@@ -1,4 +1,4 @@
-import { BookOpen, Clock, Layers, Lock, Pause, Play, Sparkles } from 'lucide-react';
+import { BookOpen, Clock, Layers, Lock, Pause, Pin, Play, Sparkles } from 'lucide-react';
 import { memo, useRef, useState, type CSSProperties } from 'react';
 import { isNew, playable, sheikhOf, topicOf, topicProgress, useCatalog } from '../lib/data';
 import { captureRect } from '../lib/flip';
@@ -274,6 +274,62 @@ export const CourseCard = memo(function CourseCard({ t, i = 0, desk = false }: {
           <span>{started ? 'تابع' : 'ابدأ'}: {next.title.split(':')[0]}</span>
         </button>
       )}
+    </div>
+  );
+});
+
+/** «محاضرات مميزة» card: a standalone lecture the admins want in front of everyone (pinned one first). */
+export const SpecialCard = memo(function SpecialCard({ l, i = 0, desk = false }: { l: Lecture; i?: number; desk?: boolean }) {
+  const c = useCatalog();
+  const sheikh = sheikhOf(c, l.sheikhId);
+  const topic = topicOf(c, l.topicId);
+  const prog = useProgress(l.id);
+  const isCur = usePlayer((s) => s.lecture?.id === l.id);
+  const isPlaying = usePlayer((s) => s.lecture?.id === l.id && s.playing);
+  const art = useRef<HTMLSpanElement>(null);
+  const pct = prog && prog.d ? prog.t / prog.d : 0;
+  const sub = topic && topic.title !== l.title && topic.kind !== 'single' ? topic.title : '';
+  return (
+    <div className={`spc a-card ${desk ? 'spc-desk' : ''} ${l.pinned ? 'is-pinned' : ''}`} role="listitem" style={idx(i)}>
+      <button
+        className="spc-main"
+        onClick={() => {
+          haptic();
+          captureRect(`lecture:${l.id}`, art.current);
+          push({ name: 'lecture', id: l.id });
+        }}
+      >
+        <span className="calli" style={{ color: '#fff', opacity: 0.12, ['--calli-src' as string]: `url(${import.meta.env.BASE_URL}art/motif.webp)`, WebkitMaskSize: 'auto 200%', maskSize: 'auto 200%', WebkitMaskPosition: 'left top', maskPosition: 'left top' }} />
+        <span className="spc-badge">
+          {l.pinned ? <Pin size={12} /> : <Sparkles size={12} />}
+          {l.pinned ? 'محاضرة مثبتة' : 'محاضرة مميزة'}
+        </span>
+        <span className="spc-title">{l.title}</span>
+        {sub && <span className="spc-sub">{sub}</span>}
+        <span className="spc-sheikh">
+          <span ref={art} className="spc-av">
+            <Avatar src={sheikh?.photo} size={26} />
+          </span>
+          {sheikh ? `الشيخ ${sheikh.name}` : ''}
+          {l.duration ? <span className="spc-dur t-num"><Clock size={12} /> {fmtLong(l.duration)}</span> : null}
+        </span>
+        {pct > 0.01 && (
+          <span className="cc-bar" aria-hidden>
+            <span className="bar-fill" style={{ ['--p' as string]: `${Math.min(100, pct * 100)}%` }} />
+          </span>
+        )}
+      </button>
+      <button
+        className="spc-play"
+        aria-label={isPlaying ? 'إيقاف مؤقت' : 'تشغيل'}
+        onClick={() => {
+          haptic();
+          if (isCur) toggle();
+          else load(l, c, { autoplay: true });
+        }}
+      >
+        {isPlaying ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" style={{ transform: 'scaleX(-1)' }} />}
+      </button>
     </div>
   );
 });

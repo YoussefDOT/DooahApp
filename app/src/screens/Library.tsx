@@ -96,11 +96,11 @@ export function Library() {
         </div>
       )}
       {view === 'topic' &&
-        [...new Set(c.topics.map((t) => t.course ?? ''))]
+        [...new Set(c.topics.filter((t) => t.kind !== 'single').map((t) => t.course ?? ''))]
           .sort((a, b) => (a ? 0 : 1) - (b ? 0 : 1))
           .map((course) => {
             const ts = c.topics
-              .filter((t) => (t.course ?? '') === course && (!q.trim() || (t.title + (t.subject ?? '')).includes(q.trim())))
+              .filter((t) => t.kind !== 'single' && (t.course ?? '') === course && (!q.trim() || (t.title + (t.subject ?? '')).includes(q.trim())))
               .map((t) => ({ t, n: c.lectures.filter((l) => l.topicId === t.id).length }))
               .filter((x) => x.n > 0)
               .sort((a, b) => (a.t.order ?? 99) - (b.t.order ?? 99) || b.n - a.n);

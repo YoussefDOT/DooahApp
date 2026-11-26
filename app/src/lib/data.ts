@@ -138,6 +138,9 @@ export const NEW_DAYS = 7;
 export const isNew = (l: Lecture) => playable(l) && Date.now() - (l.addedAt ?? Date.parse(l.date)) < NEW_DAYS * 86400000;
 export const featured = (c: Catalog) => c.lectures.filter((l) => l.featured && playable(l)).sort((a, b) => (b.featuredAt ?? 0) - (a.featuredAt ?? 0));
 
+/** «محاضرات مميزة»: pinned first, then newest */
+export const specials = (c: Catalog) => c.lectures.filter((l) => (l.special || l.pinned) && playable(l)).sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned) || byDateDesc(a, b));
+
 // ——— study progress (courses) ———
 /** a lesson counts as heard once ~90% listened */
 export const heard = (p?: { t: number; d: number }) => !!p && !!p.d && p.t / p.d >= 0.9;

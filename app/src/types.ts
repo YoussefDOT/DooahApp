@@ -12,7 +12,7 @@ export interface Topic {
   id: string;
   sheikhId: string;
   title: string;
-  kind: 'book' | 'series';
+  kind: 'book' | 'series' | 'single'; // single = a standalone lecture (not a book/series) → hidden from «حسب الكتاب»
   description?: string;
   subject?: string; // العقيدة / الفقه / الحديث / السيرة — colour + filter
   course?: string; // e.g. «الدورة الصيفية ١٤٤٨» → grouped on Home as a study plan
@@ -37,6 +37,8 @@ export interface Lecture {
   addedAt?: number; // upload time (ms) → «جديد» badge
   featured?: boolean; // picked by admins → «مختارات» highlights
   featuredAt?: number;
+  special?: boolean; // → «محاضرات مميزة» row on Home (under the course)
+  pinned?: boolean; // special + shown first with the «محاضرة مثبتة» badge
 }
 
 export interface Catalog {

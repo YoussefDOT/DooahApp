@@ -1,7 +1,7 @@
 // Sync the Telegram course plan into catalog/main:
 //  • removes demo placeholders (sheikhs/topics/lectures marked placeholder, ph-*, empty demo topics)
 //  • upserts real sheikhs (generic calligraphy photo when none), topics (with subject/course), lectures (status pending until reviewed)
-//  • keeps everything already real (audio url, contentVersion, status ready, featured…)
+//  • keeps everything already real (audio url, contentVersion, status ready, featured…; order when orderLocked)
 // Usage: node catalog-sync.mjs [--dry] [--seed]   (--seed also writes app/src/data/catalog.seed.json)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -81,7 +81,7 @@ function build(c) {
         ...(SECTIONS[p.id] ? { section: SECTIONS[p.id](n) } : {}),
       };
       const cur = c.lectures.find((x) => x.id === id);
-      if (cur) Object.assign(cur, { ...l, status: cur.status, addedAt: cur.addedAt, title: cur.titleLocked ? cur.title : l.title, duration: l.duration || cur.duration });
+      if (cur) Object.assign(cur, { ...l, status: cur.status, addedAt: cur.addedAt, title: cur.titleLocked ? cur.title : l.title, duration: l.duration || cur.duration, order: cur.orderLocked ? cur.order : l.order });
       else c.lectures.push(l);
     });
   });

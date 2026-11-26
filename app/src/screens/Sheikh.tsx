@@ -1,4 +1,4 @@
-import { BookOpen, Layers, ListOrdered, Play } from 'lucide-react';
+import { BookOpen, Layers, ListOrdered, Mic, Play } from 'lucide-react';
 import { Fragment, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { LectureRow } from '../components/Lists';
 import { TopBar } from '../components/TopBar';
@@ -85,7 +85,7 @@ export function SheikhScreen({ id }: { id: string }) {
           </button>
           {topics.map((t) => (
             <button key={t.id} className="chip" aria-pressed={sel.includes(t.id)} onClick={() => toggle(t.id)}>
-              {t.kind === 'book' ? <BookOpen size={15} /> : <ListOrdered size={15} />}
+              {t.kind === 'book' ? <BookOpen size={15} /> : t.kind === 'single' ? <Mic size={15} /> : <ListOrdered size={15} />}
               {t.title}
               <span className="chip-count">{num(all.filter((l) => l.topicId === t.id).length)}</span>
             </button>
