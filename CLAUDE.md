@@ -20,6 +20,7 @@ Arabic RTL PWA for students: prayer times, sheikhs, lectures (audio player with 
 | Regenerate spring curves | `npm --prefix app run gen:springs` (after editing `app/scripts/gen-springs.mjs`) |
 | Deploy | `cd app && npm run build && firebase deploy --only hosting,firestore,storage` |
 | Process new lectures | "run the workflow" = `.claude/skills/lecture-workflow/SKILL.md` (scripts in `workflow/`) |
+| Join/prepare local audio (WhatsApp file, a lecture uploaded in parts) | `tools/.venv-mlx/bin/python workflow/prep-local.py <id> <file1> [file2…]` → `out/<id>.m4a` + transcript + `work/<id>.draft.txt`, then `node workflow/upload-audio.mjs <id> [--force]` |
 
 `.claude/launch.json` has two preview configs: `app` (dev, 5173) and `preview` (built, 4173). There is no git repo and no test suite: "verified" = `npm run build` passes + you looked at the screen in the browser + `npm run perf` did not regress.
 
@@ -107,6 +108,9 @@ Measured baseline → now (CPU 6× slower): tab switch 210–270 → 50–70 ms 
 ## Recipes
 - **New screen**: add the route to `lib/router.ts` (`Route`, `parse`, `href`), a case in `screenFor` (`App.tsx`), start from `screens/Topic.tsx` (TopBar + `.scr`). Push with `push({ name, id })`.
 - **New tab**: add to `TABS` (router) and `NAV` (Shell); add to `PRERENDER` in `App.tsx` if it is worth building ahead.
+- **Home rows**: course row(s) from `Topic.course`; «محاضرات مميزة» from `Lecture.special` (`pinned` = shown first with «محاضرة مثبتة», one at a time) via `specials()` + `SpecialCard`; «مختارات» from `featured`. Admin editor has toggles for all three.
+- **Topic kinds**: `book` / `series` / `single` (a standalone lecture, e.g. أعمال القلوب — never shown as a book in «حسب الكتاب»).
+- **Fixed lesson numbers**: `orderLocked` (+ `titleLocked`) keeps `catalog-sync.mjs` from renumbering a lecture (used for الأصول الثلاثة: Telegram's lesson-6 file was a copy of lesson 5, the real lesson 5 was uploaded later in two parts and joined).
 - **New list of lectures**: `<LectureRow l enter={i < first} />` inside `.lst`, sliced by `useGrow`.
 - **Change a lecture's data model**: `src/types.ts` first, then `workflow/` scripts and the Admin screen.
 - **Art**: `Pattern.png` (from Zad Academy — needs their permission before public launch) traced by `app/scripts/trace-pattern.mjs` (`BLUR=6 TH=0.5`), see `app/scripts/art-src/SOURCES.md`. (`npm run gen:art` points to a script that no longer exists.)

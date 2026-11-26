@@ -20,7 +20,13 @@ dur = sum(len(x) for x in frames) / 2 / 44100; del frames
 src_kbps = sum(os.path.getsize(f) for f in files) * 8 / max(dur, 1)
 br = 64000 if src_kbps > 80000 else max(40000, int(src_kbps * 0.8 / 8000) * 8000)
 m4a = os.path.join(out, f'{lid}.m4a')
-subprocess.run(['afconvert', '-f', 'm4af', '-d', 'aac', '-b', str(br), '-c', '1', full, m4a + '.tmp.m4a'], check=True); os.replace(m4a + '.tmp.m4a', m4a)
+codec = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a:0', '-show_entries', 'stream=codec_name', '-of', 'csv=p=0', files[0]], capture_output=True, text=True).stdout.strip()
+if len(files) == 1 and codec == 'aac' and src_kbps <= 64000:
+    # already small AAC (e.g. WhatsApp voice): re-encoding would only grow it and lose quality → copy the stream as is
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', files[0], '-vn', '-c:a', 'copy', '-f', 'mp4', m4a + '.tmp.m4a'], check=True); br = int(src_kbps)
+else:
+    subprocess.run(['afconvert', '-f', 'm4af', '-d', 'aac', '-b', str(br), '-c', '1', full, m4a + '.tmp.m4a'], check=True)
+os.replace(m4a + '.tmp.m4a', m4a)
 w16 = os.path.join(tmp, f'{lid}.16k.wav')
 subprocess.run(['afconvert', '-f', 'WAVE', '-d', 'LEI16@16000', '-c', '1', full, w16], check=True); os.remove(full)
 meta = {'id': lid, 'parts': [{'file': os.path.basename(f), 'offset': offsets[i]} for i, f in enumerate(files)], 'duration': round(dur),
