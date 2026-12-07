@@ -2,8 +2,8 @@
 // launch animation) → write the details while it uploads, with a live preview of the lecture page and list row →
 // publish (allowed while still uploading: it publishes itself the moment the upload finishes).
 // Part of the Admin lazy chunk. Animations are CSS (transform/opacity only).
-import { AlertCircle, Check, Clock, FileAudio, Hourglass, Loader2, Play, RotateCw, Upload, X } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { AlertCircle, Check, ChevronLeft, ChevronRight, Clock, FileAudio, Hourglass, Loader2, Play, RotateCw, Upload, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { Avatar, Calligraphy, FadeScroll, Pill } from '../components/ui';
 import { DEMO } from '../config';
 import { mutateCatalog, sheikhOf, topicOf, useCatalog } from '../lib/data';
@@ -32,6 +32,15 @@ async function audioDuration(f: File): Promise<number> {
     a.onerror = () => res(0);
   });
 }
+
+/** arrow buttons beside a horizontal chip row: scroll it by most of its width toward its end (+1) or start (-1) */
+const scrollChips = (toEnd: 1 | -1) => (e: MouseEvent<HTMLButtonElement>) => {
+  const row = e.currentTarget.parentElement?.querySelector<HTMLElement>('.up-chips');
+  if (!row) return;
+  haptic();
+  const rtl = getComputedStyle(row).direction === 'rtl';
+  row.scrollBy({ left: toEnd * (rtl ? -1 : 1) * Math.max(120, row.clientWidth * 0.7), behavior: 'smooth' });
+};
 
 type Up = { id: string; file: File; pct: number; url?: string; err?: string; path?: string };
 type Phase = 'drop' | 'launch' | 'details' | 'done';
@@ -347,14 +356,19 @@ export function UploadPanel({ onDone }: { onDone: () => void }) {
         </label>
         <div className="adm-field">
           <span>المحاضر</span>
-          <FadeScroll className="up-chips no-scrollbar" role="radiogroup">
-            {c.sheikhs.map((s) => (
-              <button key={s.id} role="radio" aria-checked={s.id === sheikhId} className="up-chip tap" onClick={() => { haptic(); setSheikhId(s.id); }}>
-                <Avatar src={s.photo} size={30} />
-                <span>الشيخ {s.name}</span>
-              </button>
-            ))}
-          </FadeScroll>
+          <div className="up-chips-wrap">
+            <FadeScroll className="up-chips no-scrollbar" role="radiogroup">
+              {c.sheikhs.map((s) => (
+                <button key={s.id} role="radio" aria-checked={s.id === sheikhId} className="up-chip tap" onClick={() => { haptic(); setSheikhId(s.id); }}>
+                  <Avatar src={s.photo} size={30} />
+                  <span>الشيخ {s.name}</span>
+                </button>
+              ))}
+            </FadeScroll>
+            {/* arrows for a mouse without a wheel/trackpad; each shows only while there is more that way (data-fade-s/e) */}
+            <button type="button" className="up-chips-arrow is-s tap" aria-label="المحاضرون السابقون" onClick={scrollChips(-1)}><ChevronRight size={20} /></button>
+            <button type="button" className="up-chips-arrow is-e tap" aria-label="المزيد من المحاضرين" onClick={scrollChips(1)}><ChevronLeft size={20} /></button>
+          </div>
         </div>
         <label className="adm-field">
           <span>الكتاب / السلسلة</span>

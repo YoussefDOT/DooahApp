@@ -445,12 +445,43 @@
   font-weight: 600;
   color: var(--ink-3);
 }
+.up-chips-wrap {
+  position: relative;
+  margin: 0 -16px;
+}
 .up-chips {
   display: flex;
   gap: 8px;
   overflow-x: auto;
-  margin: 0 -16px;
   padding: 2px 16px;
+}
+.up-chips-arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-top: -17px;
+  border-radius: 999px;
+  color: var(--ink-2);
+  background: var(--surface);
+  box-shadow: var(--shadow-1), inset 0 0 0 1px var(--line-2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  --tap: 0.9;
+}
+.up-chips-arrow.is-s {
+  inset-inline-start: 4px;
+}
+.up-chips-arrow.is-e {
+  inset-inline-end: 4px;
+}
+.up-chips[data-fade-s] ~ .up-chips-arrow.is-s,
+.up-chips[data-fade-e] ~ .up-chips-arrow.is-e {
+  opacity: 1;
+  pointer-events: auto;
 }
 .up-chip {
   flex: none;
@@ -583,8 +614,10 @@
     grid-area: form;
     padding: 20px;
   }
-  .up-chips {
+  .up-chips-wrap {
     margin: 0 -20px;
+  }
+  .up-chips {
     padding: 2px 20px;
   }
   .up-foot {
